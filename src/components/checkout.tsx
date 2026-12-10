@@ -59,7 +59,7 @@ const KITS: Kit[] = [
   },
 ];
 
-export default function Checkout({ d }: { d: Derived }) {
+export function Checkout({ d }: { d: Derived }) {
   const countdown = useCampaignCountdown("2026-12-31T23:59:59-03:00");
   const kitsRef = useMemo(() => ({ current: null as HTMLElement | null }), []);
 
