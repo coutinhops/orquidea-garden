@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
-import { BRAND, track } from "@/lib/funnel";
+import { useMemo } from "react";
+import { BRAND, PROMO_CODE, track } from "@/lib/funnel";
 import type { Derived } from "@/lib/funnel";
-import { CTA, Screen, useCountdown } from "@/components/bits";
+import { CTA, Screen, useCampaignCountdown } from "@/components/bits";
 import { IMG } from "@/lib/images";
 
 const logo = IMG.logo;
@@ -60,10 +60,7 @@ const KITS: Kit[] = [
 ];
 
 export default function Checkout({ d }: { d: Derived }) {
-  const firstName = d.name ? d.name.split(" ")[0] : "";
-  const [minutes, seconds] = useCountdown(9);
-  const stockTotal = 37;
-  const [stockLeft, setStockLeft] = useState(29);
+  const countdown = useCampaignCountdown("2026-12-31T23:59:59-03:00");
   const kitsRef = useMemo(() => ({ current: null as HTMLElement | null }), []);
 
   const buy = (k: Kit) => {
@@ -80,11 +77,11 @@ export default function Checkout({ d }: { d: Derived }) {
       <div className="sticky top-0 z-30 -mx-4 border-b border-ink/10 bg-cream/95 px-4 py-2.5 backdrop-blur">
         <div className="mx-auto flex max-w-md items-center justify-between gap-2">
           <p className="text-[11px] font-bold text-ink">
-            🔥 Condição especial Black Friday
+            🔥 Últimos kits de 2026 · até 90% OFF
           </p>
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-terra/10 px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums text-terra">
-              {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
+              {countdown}
             </span>
             <button
               onClick={scrollToKits}
@@ -100,13 +97,13 @@ export default function Checkout({ d }: { d: Derived }) {
         {/* ── J1 · Hero + Oferta ───────────────────────────────────────── */}
         <section className="mt-4 text-center">
           <span className="inline-block rounded-full bg-terra px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-cream">
-            Oferta Black Friday · 90% OFF
+            Últimos kits de 2026 · até 90% OFF
           </span>
           <div className="mx-auto mt-4 overflow-hidden rounded-2xl border border-ink/10 shadow-card">
             <img src={IMG.hero} alt="Kit de mudas de orquídeas" fetchPriority="high" decoding="async" className="w-full object-cover" />
           </div>
           <h1 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink">
-            {firstName ? `${firstName}, seu` : "Seu"} Kit Black Friday está pronto!
+            Últimos dias de 2026! Seu 90% OFF expira em {countdown}
           </h1>
           <p className="mt-2 text-[13.5px] text-ink/60">
             Mix pensado para {d.homeLabel} · {d.speciesLabel}
@@ -139,6 +136,11 @@ export default function Checkout({ d }: { d: Derived }) {
               </li>
             ))}
           </ul>
+          <div className="mx-auto mt-4 max-w-xs rounded-xl border border-terra/20 bg-terra/5 px-4 py-3 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-ink/55">Cupom de fim de ano</p>
+            <p className="mt-1 font-mono text-xl font-bold tracking-[0.18em] text-terra">{PROMO_CODE}</p>
+            <p className="mt-1 text-[10px] text-ink/55">Condição válida até 31/12/2026</p>
+          </div>
           <CTA onClick={scrollToKits} className="mt-5">
             Quero meu kit com 90% OFF
           </CTA>
@@ -363,10 +365,8 @@ export default function Checkout({ d }: { d: Derived }) {
             Última chamada
           </p>
           <h2 className="mt-1 font-display text-2xl font-semibold">
-            Seu kit com 90% OFF expira em{" "}
-            <span className="tabular-nums text-terra">
-              {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
-            </span>
+            Últimos dias de 2026! Seu 90% OFF expira em{" "}
+            <span className="tabular-nums text-terra">{countdown}</span>
           </h2>
           <CTA onClick={scrollToKits} className="mt-4">
             Garantir meu kit agora
@@ -393,14 +393,8 @@ export default function Checkout({ d }: { d: Derived }) {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-cream/97 px-4 py-2.5 backdrop-blur">
         <div className="mx-auto flex max-w-md items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold text-ink">Kit 10 Mudas · R$ 49,90</p>
-            <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-ink/10">
-              <div
-                className="h-full rounded-full bg-terra transition-all"
-                style={{ width: `${(stockLeft / stockTotal) * 100}%` }}
-              />
-            </div>
-            <p className="mt-0.5 text-[9.5px] text-ink/50">Restam {stockLeft} kits neste lote</p>
+            <p className="text-[11px] font-bold text-ink">Lote de Dezembro</p>
+            <p className="mt-0.5 text-[9.5px] text-ink/50">Últimos kits de 2026 · até 31/12</p>
           </div>
           <button
             onClick={scrollToKits}
