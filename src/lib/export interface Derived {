@@ -1,6 +1,6 @@
 // ─── Orquídea Garden · núcleo de personalização do funil ─────────────────────
 
-export type Answers = Record<string, string | string[] | number | boolean | undefined>;
+export type Answers = Record<string, string | string[]>;
 
 export interface Diagnosis {
   id: string;
@@ -137,6 +137,7 @@ export interface Derived {
   levelLabel: string;
   speciesLabel: string;
   homeLabel: string;
+  collectionLabel: string; // ← NOVO
   bloomLabel: string;
 }
 
@@ -158,6 +159,10 @@ export function derive(a: Answers): Derived {
         ? "Iniciante resiliente"
         : "Já cultiva";
 
+  // ← NOVO
+  const collectionLabel =
+    experience === "nunca" ? "0–3 vasos" : experience === "tentei" ? "3–8 vasos" : "9+ vasos";
+
   return {
     ageLabel: AGE_LABELS[ageBucket] ?? AGE_LABELS["50-59"],
     ageNumber: AGE_NUMBER[ageBucket] ?? AGE_NUMBER["50-59"],
@@ -167,6 +172,7 @@ export function derive(a: Answers): Derived {
     levelLabel,
     speciesLabel: species.length ? joinPt(species) : "variedades sortidas",
     homeLabel: HOME_LABELS[(a.homeType as string) ?? "ap-varanda"] ?? HOME_LABELS["ap-varanda"],
+    collectionLabel, // ← NOVO
     bloomLabel,
   };
 }
