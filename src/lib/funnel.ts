@@ -198,5 +198,5 @@ export function vibrate(ms = 12) {
   }
 }
 
-export const PROMO_CODE = "BLACK90";
+export const PROMO_CODE = "ANO90";
 export const BRAND = "Orquídea Garden";
