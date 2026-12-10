@@ -103,7 +103,7 @@ export default function Checkout({ d }: { d: Derived }) {
             Oferta Black Friday · 90% OFF
           </span>
           <div className="mx-auto mt-4 overflow-hidden rounded-2xl border border-ink/10 shadow-card">
-            <img src={IMG.kitHero} alt="Kit de mudas de orquídeas" fetchPriority="high" decoding="async" className="w-full object-cover" />
+            <img src={IMG.hero} alt="Kit de mudas de orquídeas" fetchPriority="high" decoding="async" className="w-full object-cover" />
           </div>
           <h1 className="mt-3 font-display text-3xl font-semibold leading-tight text-ink">
             {firstName ? `${firstName}, seu` : "Seu"} Kit Black Friday está pronto!
